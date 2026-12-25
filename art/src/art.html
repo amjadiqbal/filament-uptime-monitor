@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Uptime Monitor art. Concept: a lighthouse whose beam has just found the one site that is down. Each monitored
+     site is a buoy on the horizon (the README demo's five monitors); the keeper's log on the water is the real
+     monitors table. Navy, ice and coral, flat print. Variants: #hero, #hero-dark (2560x1280), #social (1280x640),
+     #dir (2560x1440). See CONCEPT.md. -->
+<style>
+  @font-face { font-family:"Young"; src:url(fonts/YoungSerif-Regular.ttf); }
+  @font-face { font-family:"JB"; src:url(fonts/JetBrainsMono.ttf); font-weight:100 800; }
+  :root { --sky:#E6F1F8; --sea:#0B3D5C; --ink:#0B3D5C; --paper:#FFFFFF; --rule:#D3E4EF; --coral:#FF5470; --mute:#7D93A3; --fact:#E6F1F8; --shadow:#072C43; }
+  body.dark { --sky:#0B3D5C; --sea:#05223A; --ink:#E6F1F8; --paper:#F3F8FB; --rule:#D3E4EF; --mute:#7D93A3; --shadow:#021421; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:var(--sky); }
+  #stage { position:absolute; left:0; top:0; width:2560px; transform-origin:0 0; font-family:"Young"; color:var(--ink); }
+  #scene { position:absolute; left:0; top:0; }
+  .abs { position:absolute; }
+  .name { line-height:.92; letter-spacing:-.01em; }
+  .sub { line-height:1.22; }
+  .log { background:var(--paper); color:#0B3D5C; border-radius:6px; box-shadow:0 18px 0 var(--shadow); padding:22px 44px 26px 92px; transform:rotate(-1deg); transform-origin:0 0; }
+  .log::before { content:""; position:absolute; left:62px; top:0; bottom:0; width:3px; background:var(--coral); }
+  .log h3 { font-weight:400; font-size:44px; display:flex; justify-content:space-between; align-items:baseline; padding-bottom:10px; border-bottom:3px solid #0B3D5C; }
+  .log h3 small { font-family:"JB"; font-size:24px; font-weight:500; }
+  .row { display:grid; grid-template-columns:350px 470px 1fr; font-family:"JB"; font-size:27px; font-weight:500; height:44px; align-items:center; border-bottom:2px solid var(--rule); position:relative; }
+  .row:last-child { border-bottom:0; }
+  .row .bad { color:#E8264B; font-weight:700; }
+  .row .off { color:#6F8596; }
+  .row em { font-style:normal; font-weight:400; color:#4A6A80; }
+  .ring { position:absolute; left:337px; top:-4px; overflow:visible; }
+  .facts { color:var(--fact); line-height:1.35; }
+  .facts code { font-family:"JB"; font-size:.68em; font-weight:500; }
+  .maker { position:absolute; font-family:"JB"; font-weight:500; color:var(--fact); }
+</style></head>
+<body>
+<div id="stage">
+  <svg id="scene" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="abs name" id="name">Uptime<br>Monitor</div>
+  <div class="abs sub" id="sub">Your sites and certificates,<br>watched from Filament.</div>
+  <div class="abs log" id="log">
+    <h3><span>Keeper’s log</span><small>3 of 4 up · last check 1 minute ago</small></h3>
+    <div class="row"><span>api.example.com</span><span><b class="bad">Down</b> <em>since 4 minutes ago</em></span><span>Valid <em>· to Dec 1, 2026</em></span>
+      <svg class="ring" width="96" height="52"><path d="M6 28 C 4 9, 44 2, 74 6 C 94 9, 94 40, 64 46 C 38 51, 10 46, 7 32 C 6 26, 13 19, 22 16" fill="none" stroke="#E8264B" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="row"><span>blog.example.com</span><span>Up <em>since 3 hours ago</em></span><span><b class="bad">Expires soon</b> <em>· Oct 28, 2026</em></span></div>
+    <div class="row"><span>legacy.example.com</span><span>Up <em>since 1 month ago</em></span><span><b class="bad">Invalid</b> <em>· expired Oct 20, 2026</em></span></div>
+    <div class="row"><span>shop.example.com</span><span>Up <em>since 1 week ago</em></span><span>Valid <em>· to Jan 14, 2027</em></span></div>
+    <div class="row"><span>staging.example.com</span><span class="off">Off</span><span class="off">Off</span></div>
+  </div>
+  <div class="abs facts" id="facts">Free · MIT · Filament 4 and 5<br><code>composer require amjadiqbal/filament-uptime-monitor</code></div>
+  <div class="maker" id="maker">amjadiqbal / filament</div>
+</div>
+<script>
+  // Per variant, in stage units (2560 wide). H = horizon, LX = lighthouse axis, s = lighthouse scale,
+  // bx = buoy x for api, blog, legacy, shop, staging (api is the one the beam finds).
+  const V = {
+    hero:   { k:1,  h:1280, H:840, LX:2130, s:1,    bx:[1010,1340,1510,1680,1850], name:[150,140,232], sub:[156,610,46], log:[150,905], facts:null, maker:[2410,1236,24] },
+    social: { k:.5, h:1280, H:960, LX:2150, s:1.12, bx:[1080,1390,1560,1730,1900], name:[130,150,300], sub:[138,770,58], log:null, facts:null, maker:[2400,1220,30] },
+    dir:    { k:1,  h:1440, H:880, LX:2130, s:1.04, bx:[1010,1340,1510,1680,1850], name:[150,140,232], sub:[156,610,46], log:[150,950], facts:[1640,1140,38], calm:[1600,1110,2560,1300], maker:[2410,1394,24] },
+  };
+  V['hero-dark'] = { ...V.hero, dark:true };
+  const v = V[location.hash.slice(1) || 'hero'];
+  const dark = !!v.dark;
+  if (dark) document.body.classList.add('dark');
+  const $ = id => document.getElementById(id);
+  $('stage').style.transform = `scale(${v.k})`; $('stage').style.height = v.h + 'px';
+  const put = (id, a, prop) => { const e = $(id); if (!a) { e.style.display = 'none'; return; } e.style.left = a[0]+'px'; e.style.top = a[1]+'px'; if (a[2] && prop) e.style[prop] = a[2] + 'px'; };
+  put('name', v.name, 'fontSize'); put('sub', v.sub, 'fontSize'); put('log', v.log); put('facts', v.facts, 'fontSize');
+  const mk = $('maker'); mk.style.fontSize = v.maker[2] + 'px'; mk.style.right = (2560 - v.maker[0]) + 'px'; mk.style.top = v.maker[1] + 'px';
+
+  const C = dark
+    ? { sky:'#0B3D5C', sea:'#05223A', wave:'#2C6890', rock:'#021421', rockHi:'#2C6890', tower:'#F4F9FC', line:'#021421', beam:'#F4FAFF', glass:'#FFFBE3', ink:'#E6F1F8', coral:'#FF5470', edge:'#FFD3DB', mute:'#7D93A3' }
+    : { sky:'#E6F1F8', sea:'#0B3D5C', wave:'#6F9AB8', rock:'#05202F', rockHi:'#3D7194', tower:'#FFFFFF', line:'#0B3D5C', beam:'#FFF1A8', glass:'#FFF1A8', ink:'#0B3D5C', coral:'#FF5470', edge:null, mute:'#7D93A3' };
+  const W = 2560, Hh = v.h, H = v.H, s = v.s, LX = v.LX;
+  let g = '';
+  const el = (t, a, inner='') => `<${t} ${Object.entries(a).map(([k,x]) => `${k}="${x}"`).join(' ')}>${inner}</${t}>`;
+  // seeded random, so every render is identical
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // sky and sea
+  g += el('rect', { x:0, y:0, width:W, height:H, fill:C.sky });
+  g += el('rect', { x:0, y:H, width:W, height:Hh-H, fill:C.sea });
+
+  // lighthouse geometry
+  const yb = H + 10*s, th = 520*s, bw = 214*s, tw = 140*s, yt = yb - th;
+  const wAt = f => bw + (tw - bw) * f, yAt = f => yb - th * f;
+  const gy = yt - 24*s, lanH = 124*s, lanTop = gy - lanH, lamp = { x:LX, y:lanTop + 64*s };
+
+  // beam to the api buoy's lamp
+  const T = { x:v.bx[0], y:H - 92 };
+  const dx = T.x - lamp.x, dy = T.y - lamp.y, len = Math.hypot(dx, dy), ux = dx/len, uy = dy/len, nx = -uy, ny = ux;
+  const far = 1.06, hw = 96, E = { x:lamp.x + dx*far, y:lamp.y + dy*far };
+  g += `<defs><linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="${lamp.x}" y1="${lamp.y}" x2="${E.x}" y2="${E.y}">
+          <stop offset="0" stop-color="${C.beam}" stop-opacity="${dark ? .78 : 1}"/><stop offset="1" stop-color="${C.beam}" stop-opacity="${dark ? .30 : .55}"/></linearGradient>
+        <linearGradient id="bg2" gradientUnits="userSpaceOnUse" x1="${lamp.x}" y1="${lamp.y}" x2="${lamp.x+420}" y2="${lamp.y-120}">
+          <stop offset="0" stop-color="${C.beam}" stop-opacity="${dark ? .5 : .8}"/><stop offset="1" stop-color="${C.beam}" stop-opacity="0"/></linearGradient>
+        <clipPath id="skyclip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  const n0 = 12*s;
+  g += `<g clip-path="url(#skyclip)">` +
+    el('polygon', { points:`${lamp.x+nx*n0},${lamp.y+ny*n0} ${E.x+nx*hw},${E.y+ny*hw} ${E.x-nx*hw},${E.y-ny*hw} ${lamp.x-nx*n0},${lamp.y-ny*n0}`, fill:'url(#bg)' }) +
+    el('polygon', { points:`${lamp.x},${lamp.y-n0} ${lamp.x+430},${lamp.y-150} ${lamp.x+440},${lamp.y-40} ${lamp.x},${lamp.y+n0}`, fill:'url(#bg2)' }) + `</g>`;
+
+  // waves: short rounded strokes, sparser towards the horizon
+  for (let i = 0; i < 70; i++) {
+    const y = H + 30 + Math.pow(rnd(), 1.3) * (Hh - H - 40), x = rnd() * W, l = 30 + (y - H) * .22 * rnd() + 20;
+    if (v.calm && x + l > v.calm[0] && x < v.calm[2] && y > v.calm[1] && y < v.calm[3]) continue;
+    g += el('line', { x1:x, y1:y, x2:x+l, y2:y, stroke:C.wave, 'stroke-width':Math.max(3, (y - H) * .02), 'stroke-linecap':'round' });
+  }
+  // horizon line
+  g += el('rect', { x:0, y:H, width:W, height:4, fill:C.line, opacity:dark ? 0 : 1 });
+
+  // rock
+  const R = (a, b) => `${LX + a*s},${yb + b*s}`;
+  g += el('polygon', { points:[R(-330,40),R(-250,-12),R(-150,-28),R(-60,-34),R(90,-30),R(190,-20),R(290,-4),R(380,46),R(330,70),R(-300,70)].join(' '), fill:C.rock });
+  g += el('polyline', { points:[R(-250,-12),R(-150,-28),R(-60,-34)].join(' '), fill:'none', stroke:C.rockHi, 'stroke-width':5*s, 'stroke-linecap':'round' });
+  g += el('polyline', { points:[R(150,-24),R(250,-10)].join(' '), fill:'none', stroke:C.rockHi, 'stroke-width':5*s, 'stroke-linecap':'round' });
+
+  // a soft halo behind the lantern
+  g += el('circle', { cx:lamp.x, cy:lamp.y, r:84*s, fill:C.beam, opacity:dark ? .22 : .75 });
+  // tower with two bands
+  g += el('polygon', { points:`${LX-bw/2},${yb} ${LX+bw/2},${yb} ${LX+tw/2},${yt} ${LX-tw/2},${yt}`, fill:C.tower, stroke:C.line, 'stroke-width':8*s, 'stroke-linejoin':'round' });
+  for (const [f1, f2] of [[.16,.33],[.55,.72]]) {
+    g += el('polygon', { points:`${LX-wAt(f1)/2},${yAt(f1)} ${LX+wAt(f1)/2},${yAt(f1)} ${LX+wAt(f2)/2},${yAt(f2)} ${LX-wAt(f2)/2},${yAt(f2)}`, fill:C.line });
+  }
+  // door and a window
+  g += el('path', { d:`M${LX-22*s},${yb} V${yb-58*s} A${22*s},${22*s} 0 0 1 ${LX+22*s},${yb-58*s} V${yb} Z`, fill:C.line });
+  g += el('rect', { x:LX-12*s, y:yAt(.43), width:24*s, height:34*s, rx:12*s, fill:C.line });
+  // gallery, lantern, roof
+  g += el('rect', { x:LX-118*s, y:gy, width:236*s, height:24*s, fill:C.line });
+  g += el('rect', { x:LX-58*s, y:lanTop, width:116*s, height:lanH, fill:C.glass, stroke:C.line, 'stroke-width':8*s });
+  g += el('line', { x1:LX-19*s, y1:lanTop, x2:LX-19*s, y2:gy, stroke:C.line, 'stroke-width':6*s });
+  g += el('line', { x1:LX+19*s, y1:lanTop, x2:LX+19*s, y2:gy, stroke:C.line, 'stroke-width':6*s });
+  g += el('rect', { x:LX-104*s, y:gy-44*s, width:208*s, height:44*s, fill:'none', stroke:C.line, 'stroke-width':6*s });
+  for (let i = 1; i < 6; i++) g += el('line', { x1:LX-104*s + i*208*s/6, y1:gy-44*s, x2:LX-104*s + i*208*s/6, y2:gy, stroke:C.line, 'stroke-width':5*s });
+  g += el('polygon', { points:`${LX-80*s},${lanTop} ${LX+80*s},${lanTop} ${LX},${lanTop-78*s}`, fill:C.line, 'stroke-linejoin':'round', stroke:C.line, 'stroke-width':6*s });
+  g += el('circle', { cx:LX, cy:lanTop-86*s, r:13*s, fill:C.line });
+
+  // buoys: api is down, blog and legacy carry a certificate pennant, staging is off
+  const states = ['down','up','up','up','off'], labels = ['api','blog','legacy','shop','staging'], pennant = [false,true,true,false,false];
+  v.bx.forEach((x, i) => {
+    const st = states[i], body = st === 'down' ? C.coral : st === 'off' ? C.sky : C.tower, top = H - 40, lampY = H - 92;
+    const edgeW = C.edge && st === 'down' ? 10 : 0;
+    g += el('path', { d:`M${x-40},${H+20} L${x-24},${top} L${x+24},${top} L${x+40},${H+20} Z`, fill:body, stroke:edgeW ? C.edge : C.line, 'stroke-width':edgeW || 6, 'stroke-linejoin':'round' });
+    if (st === 'up') g += el('rect', { x:x-33, y:H-14, width:66, height:14, fill:C.line });
+    g += el('path', { d:`M${x-18},${top} L${x},${lampY+12} L${x+18},${top}`, fill:'none', stroke:C.line, 'stroke-width':6, 'stroke-linejoin':'round' });
+    if (pennant[i]) g += el('path', { d:`M${x},${lampY+10} V${lampY-58} L${x+40},${lampY-44} L${x},${lampY-30}`, fill:C.coral, stroke:C.line, 'stroke-width':5, 'stroke-linejoin':'round' });
+    if (st === 'down') {
+      g += el('circle', { cx:x, cy:lampY, r:16, fill:C.coral, stroke:C.edge || C.line, 'stroke-width':C.edge ? 7 : 5 });
+      for (const a of [-150,-110,-70,-30]) { const r = a * Math.PI / 180; g += el('line', { x1:x+Math.cos(r)*30, y1:lampY+Math.sin(r)*30, x2:x+Math.cos(r)*48, y2:lampY+Math.sin(r)*48, stroke:C.coral, 'stroke-width':7, 'stroke-linecap':'round' }); }
+    } else if (st === 'up') {
+      g += el('circle', { cx:x, cy:lampY, r:24, fill:C.beam, opacity:dark ? .45 : 1 });
+      g += el('circle', { cx:x, cy:lampY, r:13, fill:C.glass, stroke:C.line, 'stroke-width':5 });
+    } else {
+      g += el('circle', { cx:x, cy:lampY, r:13, fill:C.sky, stroke:C.line, 'stroke-width':5 });
+    }
+    // water line under each buoy
+    g += el('line', { x1:x-62, y1:H+22, x2:x+62, y2:H+22, stroke:C.wave, 'stroke-width':5, 'stroke-linecap':'round' });
+    const lab = labels[i] + (st === 'down' ? ' · down' : '');
+    const lx = pennant[i] ? x + 6 : x;
+    g += el('text', { x:lx, y:H - 170, 'text-anchor':'middle', 'font-family':'Young', 'font-size':42, fill:st === 'down' ? (dark ? C.edge : '#E8264B') : st === 'off' ? C.mute : C.ink }, lab);
+  });
+  // the lit buoy throws a short reflection on the water
+  for (const [o, w2] of [[46,70],[66,46],[84,26]]) g += el('line', { x1:T.x-w2, y1:H+o, x2:T.x+w2, y2:H+o, stroke:C.beam, 'stroke-width':6, 'stroke-linecap':'round', opacity:dark ? .8 : 1 });
+
+  const svg = $('scene');
+  svg.setAttribute('width', W); svg.setAttribute('height', Hh); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  svg.innerHTML = g;
+</script>
+</body></html>

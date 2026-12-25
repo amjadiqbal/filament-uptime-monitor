@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-uptime-monitor/main/art/banner-dark.png">
-    <img alt="Uptime Monitor: watch your sites and certificates from Filament" src="https://raw.githubusercontent.com/amjadiqbal/filament-uptime-monitor/main/art/banner-light.png" width="100%">
+    <img alt="Uptime Monitor for Filament: a lighthouse beam finds the one site that is down, api.example.com, beside the keeper's log of five monitors" src="https://raw.githubusercontent.com/amjadiqbal/filament-uptime-monitor/main/art/banner-light.png" width="100%">
   </picture>
 </p>
 

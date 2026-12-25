@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Uptime Monitor icon: the lighthouse beam finding the one buoy that is down. -->
+  <defs><clipPath id="t"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#t)">
+    <rect width="512" height="512" fill="#E6F1F8"/>
+    <polygon points="300,132 300,176 128,352 80,310" fill="#FFEA80"/>
+    <rect y="398" width="512" height="114" fill="#0B3D5C"/>
+    <path d="M78 404 L94 352 L126 352 L142 404 Z" fill="#FF5470" stroke="#0B3D5C" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="110" cy="330" r="17" fill="#FF5470" stroke="#0B3D5C" stroke-width="9"/>
+    <path d="M98 352 L110 344 L122 352" fill="none" stroke="#0B3D5C" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="272,404 388,404 366,196 294,196" fill="#FFFFFF" stroke="#0B3D5C" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="279,338 381,338 377,300 283,300" fill="#0B3D5C"/>
+    <polygon points="288,252 372,252 369,224 291,224" fill="#0B3D5C"/>
+    <rect x="256" y="180" width="148" height="22" rx="4" fill="#0B3D5C"/>
+    <rect x="296" y="120" width="68" height="62" fill="#FFEA80" stroke="#0B3D5C" stroke-width="11"/>
+    <polygon points="282,122 378,122 330,74" fill="#0B3D5C" stroke="#0B3D5C" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="330" cy="64" r="11" fill="#0B3D5C"/>
+  </g>
+</svg>
